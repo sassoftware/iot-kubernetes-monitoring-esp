@@ -1,0 +1,5 @@
+groups:
+  - name: memory
+    rules:
+      - record: memory
+        expr: label_replace(memory{memtype="total",value="current"}, "value", "limit", "value", ".*")

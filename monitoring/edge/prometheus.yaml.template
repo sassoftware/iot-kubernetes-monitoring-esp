@@ -1,0 +1,20 @@
+global:
+  scrape_interval: TEMPLATE_SCRAPE_INTERVAL
+
+  external_labels:
+    monitor: "esp-monitor"
+
+scrape_configs:
+  - job_name: "esp"
+    scheme: http
+    metrics_path: /eventStreamProcessing/v2/metrics
+    static_configs:
+      - targets:
+          - TEMPLATE_EDGE_TARGET
+        labels:
+          namespace: esp-edge # Fixed namespace, as we are not running in K8s
+          pod: esp-edge # Fixed pod label, as we are not running in K8s
+
+# Generate a synthetic memory limit series for dashboard compatibility.
+rule_files:
+  - /etc/prometheus/memory_rules.yml

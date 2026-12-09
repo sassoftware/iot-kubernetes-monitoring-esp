@@ -11,6 +11,7 @@
 /monitoring/loki/alloy-chart-values.yaml
 /monitoring/monitors/serviceMonitor-sas-esp-operator.yaml
 /monitoring/dashboards/dashboard-pod-level.json
+/monitoring/edge/prometheus.yaml
 
 # Allow .github
 !/.github
